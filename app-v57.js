@@ -1027,7 +1027,7 @@ function matchesPlaceType(p, filter){
   const label=String(p.label||"").toLowerCase();
   const name=String(p.name||"").toLowerCase();
   const combined=type+" "+label+" "+name;
-  if(filter==="Badesee") return /badesee|stausee|(^|\\s)see(\\s|$)|naturbad|strandbad|seenplatte|altrhein/.test(type);
+  if(filter==="Badesee") return /badesee|stausee|(^|\s)see(\s|$)|naturbad|strandbad|seenplatte|altrhein/.test(type);
   if(filter==="Badestelle") return /badestelle/.test(type);
   if(filter==="FKK-Strand") return /strand|küste/.test(type) || /fkk[- ]?strand/.test(combined);
   if(filter==="FKK-Bereich") return /fkk[- ]?bereich|fkk[- ]?zone|fkk[- ]?abschnitt|fkk[- ]?ufer|fkk[- ]?gelände/.test(combined) || (!/strand|küste|gelände/.test(type) && /fkk/.test(combined));
