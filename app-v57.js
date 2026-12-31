@@ -38,13 +38,13 @@ function setDarkMode(enabled){
 document.addEventListener("DOMContentLoaded",()=>{ const b=document.getElementById("searchAction"); if(b) b.innerHTML='<span aria-hidden="true">⌕</span> FKK-Orte suchen'; });
 
 const DATA_SNAPSHOT_DATE = "08.10.2026 · Teilprüfung Bayern/RLP/Brandenburg/Sachsen 31.12.2026";
-const APP_VERSION = "v58.45";
+const APP_VERSION = "v58.46";
 
 const FKK_PLACES = [
   // v56 – weitere FKK-Badestellen aus aktueller FKK-Liste, Koordinaten separat geprüft
   {name:"Aileswasensee – FKK-Strand",lat:48.60199,lon:9.25984,label:"FKK",type:"Badesee",evidence:"Badesee-heute FKK + OpenStreetMap/Mapcarta",source:"Badesee-heute / OpenStreetMap",sourceUrl:"https://badesee-heute.de/fkk/",status:"FKK-Strand am Aileswasensee; Koordinate des Sees geprüft.",active:true},
   {name:"Kleiner Ersinger Badesee – FKK-Bereich",lat:48.29344,lon:9.86377,label:"FKK",type:"Badesee",evidence:"Badesee-heute FKK + OpenStreetMap/Mapcarta",source:"Badesee-heute / OpenStreetMap",sourceUrl:"https://badesee-heute.de/see/kleiner-ersinger-badesee/",status:"FKK-Bereich rund 300 m südlich des Kleinen Ersinger Badesees; Koordinate des Sees geprüft.",active:true},
-  {name:"Kleiner Opfinger See – FKK-Strand",lat:47.99625,lon:7.74329,label:"FKK-Strand",type:"Badesee",evidence:"Badesee-heute FKK + OpenStreetMap/Mapcarta",source:"Badesee-heute / OpenStreetMap",sourceUrl:"https://badesee-heute.de/fkk/",status:"Direkter FKK-Strand am Kleinen Opfinger Baggersee; Koordinate des kartierten FKK-Strandobjekts geprüft.",active:true},
+  {name:"Kleiner Opfinger See – FKK-Strand",lat:47.99625,lon:7.74329,label:"Badeverbot – FKK-Zugang gesperrt",type:"Badesee",evidence:"Offizielle Stadt Freiburg: Badeverbot im Kleinen Opfinger See wegen erhöhter Cyanotoxin-Werte",source:"Stadt Freiburg – Forstamt",sourceUrl:"https://www.freiburg.de/pb/2097564.html",status:"Die Stadt Freiburg weist auf ihrer offiziellen Seite ein Badeverbot für den Kleinen Opfinger See (Ochsenmoos) aus, nachdem erhöhte Cyanotoxin-Werte festgestellt wurden. Bis zur ausdrücklichen Aufhebung bleibt der FKK-Badeeintrag deaktiviert; vor einem Besuch die aktuelle Allgemeinverfügung prüfen.",active:false},
   {name:"Baggersee Greffern – FKK-Bereich",lat:48.75310,lon:7.99120,label:"FKK",type:"Badesee",evidence:"Badeklar FKK + OpenStreetMap/Mapcarta",source:"Badeklar / OpenStreetMap",sourceUrl:"https://badeklar.de/fkk-badestellen",status:"FKK-Bereich am Baggersee Greffern; Koordinate des Sees geprüft.",active:true},
   {name:"Baggersee Streitköpfle – FKK",lat:49.11772,lon:8.38260,label:"FKK",type:"Badesee",evidence:"Badesee-heute FKK + OpenStreetMap",source:"Badesee-heute / OpenStreetMap",sourceUrl:"https://badesee-heute.de/fkk/",status:"FKK ist am Baggersee Streitköpfle verzeichnet; Koordinate des Badebereichs geprüft.",active:true},
   {name:"Baggersee Staffort – FKK",lat:49.08240,lon:8.50120,label:"FKK",type:"Badesee",evidence:"Badesee-heute FKK + OpenStreetMap",source:"Badesee-heute / OpenStreetMap",sourceUrl:"https://badesee-heute.de/fkk/",status:"FKK ist am Baggersee Staffort verzeichnet; Koordinate des Sees geprüft.",active:true},
