@@ -37,8 +37,8 @@ function setDarkMode(enabled){
 
 document.addEventListener("DOMContentLoaded",()=>{ const b=document.getElementById("searchAction"); if(b) b.innerHTML='<span aria-hidden="true">⌕</span> FKK-Orte suchen'; });
 
-const DATA_SNAPSHOT_DATE = "08.10.2026";
-const APP_VERSION = "v58.40";
+const DATA_SNAPSHOT_DATE = "08.10.2026 · technische Prüfung 31.12.2026";
+const APP_VERSION = "v58.41";
 
 const FKK_PLACES = [
   // v56 – weitere FKK-Badestellen aus aktueller FKK-Liste, Koordinaten separat geprüft
@@ -109,7 +109,7 @@ const FKK_PLACES = [
   {name:"Kronensee",lat:52.3709,lon:8.2372,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis + OSM",source:"Badesee-heute / OpenStreetMap",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"FKK-Bereich am Südwestufer verzeichnet.",active:true},
   {name:"Maritimsee – Ohlenstedt",lat:53.2883,lon:8.7644,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis + amtlicher Badegewässer-Atlas",source:"Badesee-heute / NLGA",sourceUrl:"https://www.apps.nlga.niedersachsen.de/batlas/",status:"Als FKK-Ort verzeichnet; Koordinate aus dem Badegewässer-Atlas Niedersachsen.",active:true},
   {name:"Jugendbad – Borkum",lat:53.6086,lon:6.7069,label:"FKK erlaubt",type:"Küstenstrand",evidence:"FKK-Verzeichnis + amtlicher Badegewässer-Atlas",source:"Badesee-heute / NLGA",sourceUrl:"https://www.apps.nlga.niedersachsen.de/batlas/",status:"Als FKK-Ort verzeichnet; Koordinate aus dem Badegewässer-Atlas Niedersachsen.",active:true},
-  {name:"Kleiner Bornhorster See",lat:53.1841,lon:8.2686,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"FKK-Bereich am Südostufer verzeichnet.",active:true},
+  {name:"Kleiner Bornhorster See",lat:53.1841,lon:8.2686,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"Mehrere aktive Einträge mit gleichem Ortsnamen und unterschiedlichen Koordinaten; exakten FKK-Zugang vor Ort bzw. anhand einer offiziellen Quelle prüfen – Ortszuordnung derzeit unklar.",active:true},
   {name:"Wippinger Kolk",lat:52.9146,lon:7.3920,label:"FKK geduldet",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"Als FKK-Bereich mit Duldung verzeichnet.",active:true},
   {name:"Woldsee",lat:53.1604,lon:8.1200,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"FKK-Bereich am Südostufer verzeichnet.",active:true},
   {name:"Stadtwaldsee – Bremen",lat:53.1118,lon:8.8288,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/bremen/",status:"FKK-Strand verzeichnet.",active:true},
@@ -118,7 +118,7 @@ const FKK_PLACES = [
   {name:"Haselbacher See",lat:51.0838,lon:12.3978,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/sachsen/",status:"Drei textilfreie Stellen verzeichnet.",active:true},
   {name:"Partwitzer See",lat:51.5215,lon:14.1425,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/sachsen/",status:"FKK-Bereich am Nordufer verzeichnet.",active:true},
   {name:"Störmthaler See",lat:51.2293,lon:12.4536,label:"FKK üblich",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/sachsen/",status:"Zwei textilfreie Stellen verzeichnet.",active:true},
-  {name:"Talsperre Bautzen",lat:51.20227,lon:14.45231,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/sachsen/",status:"FKK-Stelle verzeichnet.",active:true},
+  {name:"Talsperre Bautzen",lat:51.20227,lon:14.45231,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/sachsen/",status:"Mehrere aktive Einträge mit gleichem Ortsnamen und unterschiedlichen Koordinaten; exakten FKK-Zugang anhand einer offiziellen Quelle prüfen – Ortszuordnung derzeit unklar.",active:true},
   // Badeklar – zusätzliche FKK-Badestellen mit zuvor verifizierten Routenkoordinaten
   {name:"Baggersee Kollerinsel – Brühl",lat:49.3781,lon:8.4779,label:"FKK-Bereich",type:"Badesee",evidence:"FKK-Verzeichnis + Routenkoordinate",source:"Badeklar / OpenStreetMap",sourceUrl:"https://badeklar.de/fkk-badestellen",status:"Als FKK-Badestelle verzeichnet; Koordinate über die ausgewiesene Routenposition geprüft.",active:true},
   {name:"Baggersee – Eggenstein",lat:49.0867,lon:8.3713,label:"FKK-Bereich",type:"Badesee",evidence:"FKK-Verzeichnis + Routenkoordinate",source:"Badeklar / OpenStreetMap",sourceUrl:"https://badeklar.de/fkk-badestellen",status:"Als FKK-Badestelle verzeichnet; Koordinate über die ausgewiesene Routenposition geprüft.",active:true},
@@ -134,7 +134,7 @@ const FKK_PLACES = [
   {name:"Altwarmbüchener See",lat:52.4211,lon:9.8506,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"Als FKK-Badesee verzeichnet." ,active:true},
   {name:"Ricklinger Kiesteiche – Sieben-Meter-Teich",lat:52.3369,lon:9.7450,label:"FKK-Bereich ausgewiesen",type:"Badesee",evidence:"offizielle Quelle",source:"Region Hannover",sourceUrl:"https://www.hannover.de/Kultur-Freizeit/Naherholung/Raus-in-die-Natur/Seen/Ricklinger-Kiesteiche",status:"Das Nordufer des Sieben-Meter-Teichs ist als FKK-Bereich ausgewiesen." ,active:true},
   {name:"Kennel-Bad",lat:52.24216,lon:10.52115,label:"Abgetrennter FKK-Bereich",type:"Naturbad",evidence:"offizielle Quelle",source:"Kennel-Bad",sourceUrl:"https://kennel-bad.de/",status:"Das Bad verfügt über einen abgetrennten FKK-Bereich." ,active:true},
-  {name:"Allersee Wolfsburg",lat:52.43361,lon:10.81917,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"Als Badesee mit FKK-Möglichkeit verzeichnet." ,active:true},
+  {name:"Allersee Wolfsburg",lat:52.43361,lon:10.81917,label:"FKK erlaubt",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/niedersachsen/",status:"Mehrere aktive Einträge mit gleichem Ortsnamen und unterschiedlichen Koordinaten; exakten FKK-Zugang anhand einer offiziellen Quelle prüfen – Ortszuordnung derzeit unklar.",active:true},
   {name:"Oldenstädter See – Uelzen",lat:52.982843,lon:10.588481,label:"FKK",type:"Badesee",evidence:"FKK-Verzeichnis",source:"Badesee-Suche",sourceUrl:"https://www.badesee-suche.de/seen/fkk-seen/niedersachsen/",status:"Als Badesee mit FKK-Möglichkeit verzeichnet." ,active:true},
   {name:"Fümmelsee – Wolfenbüttel",lat:52.1679,lon:10.5017,label:"FKK",type:"Naturbad",evidence:"FKK-Verzeichnis",source:"Badesee-Suche",sourceUrl:"https://www.badesee-suche.de/seen/fkk-seen/niedersachsen/",status:"Als Badesee mit FKK-Möglichkeit verzeichnet." ,active:true},
   {name:"Inselsee – FKK-Strand",lat:53.30388,lon:10.48878,label:"FKK-Strand",type:"Badesee",evidence:"offizielle Quelle",source:"Gemeinde Scharnebeck",sourceUrl:"https://gemeinde-scharnebeck.de/kultur-und-tourismus/inselsee/",status:"Die Gemeinde nennt ausdrücklich einen FKK-Strand am Inselsee." ,active:true},
@@ -254,11 +254,11 @@ const FKK_PLACES = [
   {name:"Baggersee Streitköpfle",lat:49.1195,lon:8.3815,label:"ausgewiesener FKK-Bereich",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
   {name:"Goldscheuerer Baggersee",lat:48.4997,lon:7.8007,label:"FKK üblich",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
   {name:"Großer Burkwanger Baggersee",lat:47.6927,lon:10.0766,label:"FKK üblich",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
-  {name:"Grötzinger Baggersee",lat:49.031,lon:8.5053,label:"FKK geduldet",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
+  {name:"Grötzinger Baggersee",lat:49.031,lon:8.5053,label:"FKK geduldet",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:false},
   {name:"Katzenbach-Stausee",lat:49.0511,lon:8.9393,label:"FKK erlaubt",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
-  {name:"Kleiner Ersinger Badesee",lat:48.2934,lon:9.8638,label:"FKK geduldet",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
+  {name:"Kleiner Ersinger Badesee",lat:48.2934,lon:9.8638,label:"FKK geduldet",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:false},
   {name:"Neuer Pfandersee",lat:49.187,lon:8.4587,label:"FKK geduldet",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
-  {name:"Oberer Seewaldsee",lat:48.9927,lon:8.969,label:"FKK üblich",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
+  {name:"Oberer Seewaldsee",lat:48.9927,lon:8.969,label:"FKK üblich",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:false},
   {name:"Achernsee",lat:48.6443,lon:8.0334,label:"FKK erlaubt",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
   {name:"Eschacher Weiher",lat:47.6959,lon:10.19,label:"FKK erlaubt",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
   {name:"Forggensee",lat:47.6168,lon:10.7353,label:"FKK üblich",type:"Badesee",evidence:"OpenStreetMap-basierte Quelle",source:"Badesee-heute",sourceUrl:"https://badesee-heute.de/fkk/",status:"Als FKK-Stelle verzeichnet.",active:true},
@@ -981,6 +981,9 @@ function placeDataWarnings(p){
     Math.abs(Number(q.lat)-lat)<0.00008 && Math.abs(Number(q.lon)-lon)<0.00008);
   if(duplicate) warnings.push("Mehrere Datenbankeinträge liegen nahezu am selben Kartenpunkt");
   if(!p.sourceUrl || !p.source) warnings.push("Keine verlinkte Quelle hinterlegt");
+  const sameName=FKK_PLACES.find(q=>q!==p && q.active!==false && String(q.name||"").trim().toLocaleLowerCase("de-DE")===String(p.name||"").trim().toLocaleLowerCase("de-DE"));
+  if(sameName) warnings.push("Mehrere aktive Einträge mit gleichem Ortsnamen und unterschiedlichen Koordinaten – genaue FKK-Stelle prüfen");
+  if(/koordinate des (sees|gewässers)|koordinate des badegewässers|koordinate des osm/i.test(String(p.status||""))) warnings.push("Koordinate beschreibt möglicherweise den See statt den tatsächlichen FKK-Zugang");
   return warnings;
 }
 function dataQualityMarkup(p){
@@ -1016,6 +1019,20 @@ async function fetchOpenStreetMapFkkPlaces(lat, lon, radiusKm){
     finally{clearTimeout(timeout);}
   }
   return [];
+}
+
+function matchesPlaceType(p, filter){
+  if(!filter || filter==="all") return true;
+  const type=String(p.type||"").toLowerCase();
+  const label=String(p.label||"").toLowerCase();
+  const name=String(p.name||"").toLowerCase();
+  const combined=type+" "+label+" "+name;
+  if(filter==="Badesee") return /badesee|stausee|(^|\\s)see(\\s|$)|naturbad|strandbad|seenplatte|altrhein/.test(type);
+  if(filter==="Badestelle") return /badestelle/.test(type);
+  if(filter==="FKK-Strand") return /strand|küste/.test(type) || /fkk[- ]?strand/.test(combined);
+  if(filter==="FKK-Bereich") return /fkk[- ]?bereich|fkk[- ]?zone|fkk[- ]?abschnitt|fkk[- ]?ufer|fkk[- ]?gelände/.test(combined) || (!/strand|küste|gelände/.test(type) && /fkk/.test(combined));
+  if(filter==="FKK-Gelände") return /gelände|camping|verein|naturisten/.test(combined);
+  return type===String(filter).toLowerCase();
 }
 
 async function searchPlaces(){
@@ -1057,7 +1074,7 @@ async function searchPlaces(){
     items=items.filter(p=>verificationInfo(p).kind==="official");
   }
   if(typeFilterEl && typeFilterEl.value!=="all"){
-    items=items.filter(p=>p.type===typeFilterEl.value);
+    items=items.filter(p=>matchesPlaceType(p,typeFilterEl.value));
   }
   const sortMode = resultSortEl ? resultSortEl.value : "distance";
   if(sortMode === "name") items.sort((a,b)=>a.name.localeCompare(b.name, "de-DE"));
@@ -1227,7 +1244,7 @@ function showMore(){
   const modal=document.getElementById("modal");
   document.getElementById("modalTitle").textContent="Mehr";
   const darkMode=localStorage.getItem("fkkDarkMode")==="1";
-  document.getElementById("modalText").innerHTML=`<div>FKK Strand Finder v58.10</div><div class="modalActions"><button class="modalAction" id="moreAbout" type="button">ℹ️ Über die App</button><button class="modalAction" id="morePrivacy" type="button">🔒 Datenschutz</button><button class="modalAction" id="moreTheme" type="button">${darkMode?"☀️ Heller Modus":"🌙 Dunkler Modus"}</button><button class="modalAction" id="moreReset" type="button">☆ Favoriten zurücksetzen</button></div>`;
+  document.getElementById("modalText").innerHTML=`<div>FKK Strand Finder v58.41</div><div class="modalActions"><button class="modalAction" id="moreAbout" type="button">ℹ️ Über die App</button><button class="modalAction" id="morePrivacy" type="button">🔒 Datenschutz</button><button class="modalAction" id="moreTheme" type="button">${darkMode?"☀️ Heller Modus":"🌙 Dunkler Modus"}</button><button class="modalAction" id="moreReset" type="button">☆ Favoriten zurücksetzen</button></div>`;
   modal.classList.remove("hidden");
   document.getElementById("moreAbout").onclick=()=>{document.getElementById("modalText").innerHTML='<div><strong>FKK Strand Finder</strong><br>Suche FKK-Badestellen nach Entfernung. Die Daten sind dokumentiert und können sich ändern; vor Ort gelten Beschilderung und Badeordnung.</div>';};
   document.getElementById("moreTheme").onclick=()=>setDarkMode(!document.body.classList.contains("darkMode"));
@@ -1258,7 +1275,7 @@ if(resetFiltersEl) resetFiltersEl.addEventListener("click",()=>{
 });
 
 initMap();
-window.FKK_APP_VERSION = "v58.40";
+window.FKK_APP_VERSION = "v58.41";
 
 
 
