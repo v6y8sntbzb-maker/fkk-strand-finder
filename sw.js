@@ -1,6 +1,6 @@
-const CACHE_NAME = "fkk-strand-finder-v58.43";
+const CACHE_NAME = "fkk-strand-finder-v58.44";
 const APP_SHELL = [
-  "./", "./index.html", "./style.css", "./app-v57.js?v=58.43", "./beach-background.png", "./manifest.webmanifest", "./app-icon.svg", "./apple-touch-icon.png"
+  "./", "./index.html", "./style.css", "./app-v57.js?v=58.44", "./beach-background.png", "./manifest.webmanifest", "./app-icon.svg", "./apple-touch-icon.png"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
